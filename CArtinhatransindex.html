@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gatittooo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #141118 0%, #241826 55%, #16131c 100%);
+      color: #f7f4f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f7f4f8;
+      padding: 10px 12px;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      z-index: 10;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f39ab8;
+      background: rgba(243, 154, 184, 0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #e4dce8;
+      margin-bottom: 28px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+
+    .time-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 12px;
+      color: #b7abbe;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #e15b8b;
+      color: #ffffff;
+    }
+
+    .primary-btn:hover {
+      background: #ec6b99;
+    }
+
+    .reply-box {
+      margin-top: 16px;
+      min-height: 24px;
+      font-size: 14px;
+      color: #f8b7ce;
+    }
+
+    .settings-panel {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cfc5d6;
+      margin-bottom: 8px;
+    }
+
+    input[type="datetime-local"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 12, 20, 0.9);
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .settings-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .copy-feedback {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #9be7c4;
+      min-height: 18px;
+    }
+
+    .pulse-dot {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e15b8b;
+      pointer-events: none;
+      z-index: 30;
+      animation: riseFade 1.5s ease-out forwards;
+    }
+
+    @keyframes riseFade {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-130px) scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .card {
+        padding: 28px 18px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .time-value {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <button class="icon-btn" id="toggleSettings" type="button">Ajustar data</button>
+    <button class="icon-btn" id="copyLinkBtn" type="button">Copiar link</button>
+  </div>
+
+  <main class="card">
+    <span class="tag">desde domingo</span>
+    <h1>gatittooo</h1>
+    <p class="message">
+      estou com sdsss gatitooo louco par te ver dnvv
+    </p>
+
+    <div class="timer-grid" aria-live="polite">
+      <div class="time-box">
+        <span class="time-value" id="days">0</span>
+        <span class="time-label">dias</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="hours">00</span>
+        <span class="time-label">horas</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="minutes">00</span>
+        <span class="time-label">min</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="seconds">00</span>
+        <span class="time-label">seg</span>
+      </div>
+    </div>
+
+    <button class="primary-btn" id="pingBtn" type="button">Avisar que vi</button>
+    <div class="reply-box" id="replyBox"></div>
+
+    <section class="settings-panel" id="settingsPanel">
+      <label for="sinceInput">Data e hora do último encontro</label>
+      <input type="datetime-local" id="sinceInput" />
+      <div class="settings-actions">
+        <button class="secondary-btn" id="saveDateBtn" type="button">Salvar no link</button>
+        <button class="secondary-btn" id="resetSundayBtn" type="button">Usar domingo 00:00</button>
+      </div>
+      <div class="copy-feedback" id="copyFeedback"></div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_SINCE_ISO = "2026-12-13T00:00:00";
+
+    const pingMessages = [
+      "estou com sdsss gatitooo louco par te ver dnvv",
+      "contando as horas para te ver de novo",
+      "manda mensagem quando der",
+      "logo a gente se ve"
+    ];
+
+    function parseDateParam() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("since");
+      if (raw) {
+        const parsed = new Date(raw);
+        if (!Number.isNaN(parsed.getTime())) {
+          return parsed;
+        }
+      }
+      return new Date(DEFAULT_SINCE_ISO);
+    }
+
+    function toInputValue(date) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return (
+        date.getFullYear() +
+        "-" +
+        pad(date.getMonth() + 1) +
+        "-" +
+        pad(date.getDate()) +
+        "T" +
+        pad(date.getHours()) +
+        ":" +
+        pad(date.getMinutes())
+      );
+    }
+
+    let startDate = parseDateParam();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const sinceInput = document.getElementById("sinceInput");
+    const settingsPanel = document.getElementById("settingsPanel");
+    const toggleSettings = document.getElementById("toggleSettings");
+    const saveDateBtn = document.getElementById("saveDateBtn");
+    const resetSundayBtn = document.getElementById("resetSundayBtn");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    const pingBtn = document.getElementById("pingBtn");
+    const replyBox = document.getElementById("replyBox");
+
+    sinceInput.value = toInputValue(startDate);
+
+    function updateTimer() {
+      const now = new Date();
+      let diffMs = now.getTime() - startDate.getTime();
+      if (diffMs < 0) {
+        diffMs = 0;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = String(days);
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    function applyNewDate(newDate) {
+      startDate = newDate;
+      sinceInput.value = toInputValue(newDate);
+      const url = new URL(window.location.href);
+      url.searchParams.set("since", newDate.toISOString());
+      window.history.replaceState({}, "", url.toString());
+      updateTimer();
+    }
+
+    async function copyCurrentLink() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("since", startDate.toISOString());
+      const shareUrl = url.toString();
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyFeedback.textContent = "Link copiado.";
+      } catch {
+        copyFeedback.textContent = shareUrl;
+      }
+    }
+
+    function spawnPulses() {
+      for (let i = 0; i < 8; i++) {
+        const dot = document.createElement("span");
+        dot.className = "pulse-dot";
+        dot.style.left = (15 + Math.random() * 70) + "vw";
+        dot.style.top = (45 + Math.random() * 35) + "vh";
+        dot.style.animationDelay = (i * 0.06) + "s";
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 1600);
+      }
+    }
+
+    toggleSettings.addEventListener("click", () => {
+      settingsPanel.classList.toggle("open");
+    });
+
+    saveDateBtn.addEventListener("click", () => {
+      if (!sinceInput.value) return;
+      const chosen = new Date(sinceInput.value);
+      if (!Number.isNaN(chosen.getTime())) {
+        applyNewDate(chosen);
+        copyFeedback.textContent = "Data atualizada no link.";
+      }
+    });
+
+    resetSundayBtn.addEventListener("click", () => {
+      applyNewDate(new Date(DEFAULT_SINCE_ISO));
+      copyFeedback.textContent = "Data redefinida para domingo 00:00.";
+    });
+
+    copyLinkBtn.addEventListener("click", () => {
+      settingsPanel.classList.add("open");
+      copyCurrentLink();
+    });
+
+    let msgIndex = 0;
+    pingBtn.addEventListener("click", () => {
+      replyBox.textContent = pingMessages[msgIndex % pingMessages.length];
+      msgIndex += 1;
+      spawnPulses();
+    });
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
